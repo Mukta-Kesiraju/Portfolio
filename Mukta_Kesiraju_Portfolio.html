@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mukta Kesiraju — Product Owner & Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --navy:#0F2342;
+    --navy-mid:#1A3A6B;
+    --gold:#C9993A;
+    --gold-light:#F0DFB8;
+    --cream:#FAFAF7;
+    --text:#1C1C1C;
+    --text-muted:#5A5A5A;
+    --text-light:#888;
+    --border:#E2DDD4;
+    --white:#FFFFFF;
+    --teal:#1D7D74;
+    --teal-light:#E8F5F4;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);font-size:14px;line-height:1.6;}
+  a{color:var(--navy-mid);text-decoration:none;}
+
+  /* ── HEADER ── */
+  .header{background:var(--navy);color:var(--white);padding:60px 80px 50px;}
+  .header-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;}
+  .header-name{font-family:'Playfair Display',serif;font-size:52px;font-weight:600;letter-spacing:-0.5px;line-height:1.1;margin-bottom:10px;}
+  .header-title{font-size:15px;font-weight:300;color:#A8C4E0;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+  .header-tagline{font-size:15px;color:#C8D8E8;line-height:1.7;max-width:520px;border-left:2px solid var(--gold);padding-left:16px;}
+  .header-contact{text-align:right;display:flex;flex-direction:column;gap:8px;}
+  .contact-item{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:13px;color:#A8C4E0;}
+  .contact-item a{color:#A8C4E0;}
+  .contact-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+  /* ── GOLD BAR ── */
+  .gold-bar{height:4px;background:linear-gradient(90deg,var(--gold) 0%,#E8C46A 50%,var(--gold) 100%);}
+
+  /* ── LAYOUT ── */
+  .page{max-width:1100px;margin:0 auto;padding:50px 80px;}
+  .two-col{display:grid;grid-template-columns:2fr 1fr;gap:60px;}
+
+  /* ── SECTION HEADERS ── */
+  .section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;}
+  .section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+
+  /* ── NORTH STAR ── */
+  .north-star{background:var(--navy);border-radius:12px;padding:40px;margin-bottom:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .ns-item{}
+  .ns-icon{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .ns-heading{font-family:'Playfair Display',serif;font-size:17px;color:var(--white);margin-bottom:10px;}
+  .ns-text{font-size:13px;color:#8AAAC8;line-height:1.65;}
+  .ns-divider{width:1px;background:rgba(255,255,255,0.1);margin:0 -15px;}
+
+  /* ── PROJECTS ── */
+  .project-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;}
+  .project-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);}
+  .project-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+  .project-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);font-weight:600;}
+  .project-org{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .project-badge{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+  .badge-nvs{background:#E8F0F8;color:#1A3A6B;}
+  .badge-acc{background:#EAF3DE;color:#27500A;}
+  .project-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;}
+  .project-cell-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+  .project-cell-val{font-size:12.5px;color:var(--text);line-height:1.5;}
+  .project-impact{background:var(--teal-light);border-radius:6px;padding:10px 14px;margin-top:14px;font-size:12.5px;color:var(--teal);line-height:1.5;}
+
+  /* ── CAREER ── */
+  .career-item{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-bottom:28px;position:relative;}
+  .career-dot-col{display:flex;flex-direction:column;align-items:center;}
+  .career-dot{width:10px;height:10px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .career-line{width:1px;background:var(--border);flex:1;margin-top:6px;}
+  .career-org{font-weight:500;font-size:14px;color:var(--navy);}
+  .career-role{font-size:13px;color:var(--text-muted);margin-top:2px;}
+  .career-date{font-size:12px;color:var(--text-light);margin-top:2px;}
+
+  /* ── CERTS ── */
+  .cert-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);}
+  .cert-item:last-child{border-bottom:none;}
+  .cert-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .cert-name{font-size:13px;color:var(--navy);font-weight:500;}
+  .cert-body{font-size:12px;color:var(--text-muted);margin-top:1px;}
+
+  /* ── TOOLS ── */
+  .tools-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .tool-pill{font-size:12px;padding:5px 12px;border-radius:20px;background:var(--white);border:1px solid var(--border);color:var(--text);}
+  .tools-group-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;margin-top:16px;}
+  .tools-group-label:first-child{margin-top:0;}
+
+  /* ── COMPETENCIES ── */
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+  .comp-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text);}
+  .comp-marker{color:var(--gold);font-size:10px;margin-top:3px;flex-shrink:0;}
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section{background:var(--navy);padding:60px 80px;}
+  .testimonials-inner{max-width:1100px;margin:0 auto;}
+  .testimonials-section .section-title{color:var(--white);border-color:rgba(255,255,255,0.15);}
+  .testimonials-section .section-label{color:var(--gold);}
+  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px;}
+  .testi-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:28px;position:relative;}
+  .testi-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:60px;color:var(--gold);opacity:0.4;position:absolute;top:10px;left:20px;line-height:1;}
+  .testi-quote{font-size:13px;color:#B8CDE0;line-height:1.75;margin-top:24px;font-style:italic;}
+  .testi-author{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);}
+  .testi-name{font-size:13px;font-weight:500;color:var(--white);}
+  .testi-role{font-size:12px;color:var(--gold);margin-top:2px;}
+
+  /* ── FOOTER ── */
+  .footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.08);padding:24px 80px;display:flex;justify-content:space-between;align-items:center;}
+  .footer-inner{max-width:1100px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;}
+  .footer-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--white);}
+  .footer-copy{font-size:12px;color:#5A7A9A;}
+
+  @media print{
+    body{background:white;}
+    .header{padding:40px 60px 36px;}
+    .page{padding:36px 60px;}
+    .testimonials-section{padding:40px 60px;}
+    .footer{padding:20px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-name">Mukta Kesiraju</div>
+      <div class="header-title">Senior Product Owner &nbsp;·&nbsp; Product Manager</div>
+      <div class="header-tagline">Ten years of building products that start with listening — to users, stakeholders, and the problem itself. Empathy is not a soft skill. It is the strategy.</div>
+    </div>
+    <div class="header-contact">
+      <div class="contact-item"><span>mukta.kesiraju@gmail.com</span><span class="contact-dot"></span></div>
+      <div class="contact-item"><span>+91 9951380604</span><span class="contact-dot"></span></div>
+      <div class="contact-item"><a href="https://linkedin.com/in/mukta-kesiraju-0b794720a/" target="_blank">LinkedIn Profile</a><span class="contact-dot"></span></div>
+    </div>
+  </div>
+</div>
+<div class="gold-bar"></div>
+
+<!-- NORTH STAR -->
+<div class="page" style="padding-bottom:0;">
+  <div class="section-label">My North Star</div>
+</div>
+<div style="max-width:1100px;margin:10px auto 0;padding:0 80px;">
+  <div class="north-star">
+    <div class="ns-item">
+      <div class="ns-icon">Vision</div>
+      <div class="ns-heading">Value-Driven Solutions</div>
+      <div class="ns-text">To create products that genuinely enhance user satisfaction, optimise workflows, and evolve continuously — guided by real feedback and market needs.</div>
+    </div>
+    <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+    <div class="ns-item">
+      <div class="ns-icon">Mission</div>
+      <div class="ns-heading">Ethical & Inclusive Design</div>
+      <div class="ns-text">To integrate sustainability and ethical thinking into every stage of product development — ensuring long-term value for both businesses and the people they serve.</div>
+    </div>
+    <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+    <div class="ns-item">
+      <div class="ns-icon">Strategy</div>
+      <div class="ns-heading">Cross-Functional Ownership</div>
+      <div class="ns-text">Break silos. Encourage open communication across engineering, design, and business. Drive efficiency, innovation, and shared ownership of outcomes — across life sciences and beyond.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN TWO-COL -->
+<div class="page">
+  <div class="two-col">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <!-- CORE STRENGTHS -->
+      <div class="section-label">What I Bring</div>
+      <div class="section-title">Core Competencies</div>
+      <div class="comp-grid" style="margin-bottom:40px;">
+        <div class="comp-item"><span class="comp-marker">▸</span>Product Vision & Roadmap Ownership</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Stakeholder & Client Engagement</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Business Requirements Authorship</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Agile & Scrum Leadership</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>MVP Planning & Product Launch</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>As-Is / To-Be Process Design</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Market Research & GTM Strategy</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>User-Centred Design Thinking</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Data-Driven Decision Making</div>
+        <div class="comp-item"><span class="comp-marker">▸</span>Cross-functional Collaboration</div>
+      </div>
+
+      <!-- PIVOTAL PROJECTS -->
+      <div class="section-label">Highlighted Work</div>
+      <div class="section-title">Pivotal Projects</div>
+
+      <!-- PO CHECKER -->
+      <div class="project-card">
+        <div class="project-meta">
+          <div>
+            <div class="project-name">PO Checker Tool</div>
+            <div class="project-org">Stic Soft · Client: Novartis</div>
+          </div>
+          <div class="project-badge badge-nvs">Life Sciences · SPFx</div>
+        </div>
+        <div class="project-row">
+          <div><div class="project-cell-label">Problem</div><div class="project-cell-val">Purchase order validation lacked a structured, auditable workflow causing downstream compliance risks.</div></div>
+          <div><div class="project-cell-label">Solution</div><div class="project-cell-val">Defined comprehensive BRDs with As-Is/To-Be flows and Miro-based visual artefacts to align business and technical teams.</div></div>
+          <div><div class="project-cell-label">My Role</div><div class="project-cell-val">End-to-end discovery and requirements ownership — problem framing, scope definition, and stakeholder alignment.</div></div>
+        </div>
+        <div class="project-impact">✦ &nbsp;Formally recognised by the Novartis Business Partner (Director level) for reducing ambiguity and establishing a reliable foundation for delivery.</div>
+      </div>
+
+      <!-- GLOBAL AFFAIRS -->
+      <div class="project-card">
+        <div class="project-meta">
+          <div>
+            <div class="project-name">Global Affairs Meeting Recordings Tool</div>
+            <div class="project-org">Stic Soft · Client: Novartis</div>
+          </div>
+          <div class="project-badge badge-nvs">Life Sciences · SPFx</div>
+        </div>
+        <div class="project-row">
+          <div><div class="project-cell-label">Problem</div><div class="project-cell-val">Global Affairs teams had no centralised, compliant way to manage and retrieve meeting recordings across geographies.</div></div>
+          <div><div class="project-cell-label">Solution</div><div class="project-cell-val">A custom SharePoint SPFx solution with structured metadata, access governance, and retrieval workflows.</div></div>
+          <div><div class="project-cell-label">My Role</div><div class="project-cell-val">Client discovery, requirement definition, scope and feature ownership, and business representation across the delivery lifecycle.</div></div>
+        </div>
+      </div>
+
+      <!-- PRICING GOVERNANCE -->
+      <div class="project-card">
+        <div class="project-meta">
+          <div>
+            <div class="project-name">Pricing Governance Application</div>
+            <div class="project-org">Stic Soft · Client: Novartis</div>
+          </div>
+          <div class="project-badge badge-nvs">Life Sciences · SPFx</div>
+        </div>
+        <div class="project-row">
+          <div><div class="project-cell-label">Problem</div><div class="project-cell-val">Pricing decisions across markets were managed inconsistently, creating governance and auditability gaps.</div></div>
+          <div><div class="project-cell-label">Solution</div><div class="project-cell-val">A structured SharePoint solution enabling governed pricing workflows, approval chains, and documentation.</div></div>
+          <div><div class="project-cell-label">My Role</div><div class="project-cell-val">End-to-end requirement ownership from stakeholder discovery through structured BRD and process flow design.</div></div>
+        </div>
+      </div>
+
+      <!-- AI AGENT -->
+      <div class="project-card">
+        <div class="project-meta">
+          <div>
+            <div class="project-name">AI-Based Knowledge & Insights Reporting Agent</div>
+            <div class="project-org">Accenture</div>
+          </div>
+          <div class="project-badge badge-acc">Enterprise AI · Voice-Driven</div>
+        </div>
+        <div class="project-row">
+          <div><div class="project-cell-label">Problem</div><div class="project-cell-val">Enterprise data was scattered across silos, making KPI-based reporting slow and insight generation reactive.</div></div>
+          <div><div class="project-cell-label">Solution</div><div class="project-cell-val">A voice-driven AI agent integrating multiple enterprise databases for automated, real-time KPI reporting.</div></div>
+          <div><div class="project-cell-label">My Role</div><div class="project-cell-val">Full product lifecycle ownership — vision, roadmap, backlog management, MVP delivery, and iterative enhancement.</div></div>
+        </div>
+        <div class="project-impact">✦ &nbsp;Led MVP to production; improved reporting accuracy and speed, enabling higher data-driven decision making.</div>
+      </div>
+
+      <!-- CARBON TRACKER -->
+      <div class="project-card">
+        <div class="project-meta">
+          <div>
+            <div class="project-name">Carbon Footprint Tracker</div>
+            <div class="project-org">Accenture · Sustainability Initiative</div>
+          </div>
+          <div class="project-badge badge-acc">Sustainability · In-house Product</div>
+        </div>
+        <div class="project-row">
+          <div><div class="project-cell-label">Problem</div><div class="project-cell-val">Lack of employee awareness and tooling around personal carbon impact within a large enterprise.</div></div>
+          <div><div class="project-cell-label">Solution</div><div class="project-cell-val">An engaging sustainability platform with gamification, personalised carbon tracking, and data insights.</div></div>
+          <div><div class="project-cell-label">My Role</div><div class="project-cell-val">Product co-initiation, roadmap and backlog ownership, MVP launch, adoption campaigns, UX collaboration.</div></div>
+        </div>
+        <div class="project-impact">✦ &nbsp;CEO of ATCI recognition. 62K+ registered users. User base grew from 35K to 54K through targeted adoption drives.</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <!-- CAREER PROGRESSION -->
+      <div class="section-label">Journey</div>
+      <div class="section-title">Career Progression</div>
+      <div style="margin-bottom:40px;">
+        <div class="career-item">
+          <div class="career-dot-col"><div class="career-dot"></div><div class="career-line"></div></div>
+          <div><div class="career-org">Stic Soft (Client: Novartis)</div><div class="career-role">Product Owner</div><div class="career-date">Oct 2025 – Present</div></div>
+        </div>
+        <div class="career-item">
+          <div class="career-dot-col"><div class="career-dot"></div><div class="career-line"></div></div>
+          <div><div class="career-org">Accenture</div><div class="career-role">Team Lead & Product Owner</div><div class="career-date">Dec 2022 – Oct 2025</div></div>
+        </div>
+        <div class="career-item">
+          <div class="career-dot-col"><div class="career-dot"></div><div class="career-line"></div></div>
+          <div><div class="career-org">Accenture</div><div class="career-role">Senior Analyst — Software Products & Platforms</div><div class="career-date">Oct 2021 – Nov 2022</div></div>
+        </div>
+        <div class="career-item">
+          <div class="career-dot-col"><div class="career-dot"></div><div class="career-line"></div></div>
+          <div><div class="career-org">Deloitte</div><div class="career-role">Consultant</div><div class="career-date">May 2021 – Oct 2021</div></div>
+        </div>
+        <div class="career-item">
+          <div class="career-dot-col"><div class="career-dot"></div><div class="career-line"></div></div>
+          <div><div class="career-org">Deloitte</div><div class="career-role">Business Technology Analyst</div><div class="career-date">Apr 2019 – Apr 2021</div></div>
+        </div>
+        <div class="career-item" style="margin-bottom:0;">
+          <div class="career-dot-col"><div class="career-dot"></div></div>
+          <div><div class="career-org">Manomay Consultancy Services</div><div class="career-role">Business Analyst</div><div class="career-date">Jun 2016 – Dec 2018</div></div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section-label">Credentials</div>
+      <div class="section-title">Certifications</div>
+      <div style="margin-bottom:40px;">
+        <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Professional Certification in Product Management</div><div class="cert-body">Indian School of Business (ISB)</div></div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Certified Professional Scrum Product Owner (PSPO I)</div><div class="cert-body">Scrum.org</div></div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Certified ScrumMaster (CSM)</div><div class="cert-body">Scrum Alliance</div></div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Google Project Management Foundations</div><div class="cert-body">Google / Coursera</div></div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Drug Development & Commercialization <span style="color:var(--gold);font-size:11px;">(In Progress)</span></div><div class="cert-body">UC San Diego / Coursera</div></div></div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="section-label">Technology</div>
+      <div class="section-title">Tools & Stack</div>
+      <div class="tools-group-label">Project & Product Management</div>
+      <div class="tools-grid">
+        <span class="tool-pill">Azure DevOps</span><span class="tool-pill">Jira</span><span class="tool-pill">Trello</span><span class="tool-pill">Asana</span><span class="tool-pill">Hansoft</span>
+      </div>
+      <div class="tools-group-label">Design & Collaboration</div>
+      <div class="tools-grid">
+        <span class="tool-pill">Figma</span><span class="tool-pill">Miro</span><span class="tool-pill">Balsamiq</span><span class="tool-pill">UXPressia</span><span class="tool-pill">MS Visio</span>
+      </div>
+      <div class="tools-group-label">Analytics & Reporting</div>
+      <div class="tools-grid">
+        <span class="tool-pill">Tableau</span><span class="tool-pill">Power BI</span>
+      </div>
+      <div class="tools-group-label">Testing & Support</div>
+      <div class="tools-grid">
+        <span class="tool-pill">HPQC</span><span class="tool-pill">ServiceNow</span><span class="tool-pill">Adobe Captivate</span>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section-label" style="margin-top:32px;">Academic</div>
+      <div class="section-title">Education</div>
+      <div class="cert-item" style="border:none;padding:0;"><div class="cert-dot"></div><div><div class="cert-name">Bachelor of Technology — Information Technology</div><div class="cert-body">Keshav Memorial Institute of Technology · 2012–2016</div></div></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="section-label">Voices</div>
+    <div class="section-title">Applause & Recognition</div>
+    <div class="testi-grid">
+
+      <div class="testi-card" style="grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:start;">
+        <div class="testi-quote" style="margin-top:0;">Throughout the discovery phase, Mukta demonstrated strong ownership and subject-matter expertise. Her work in translating complex business needs into structured and visual artefacts — Miro-based requirement boards capturing problem statements, solution approaches, and future-state process flows — significantly improved clarity and alignment between business and technical teams. Her disciplined, collaborative, and professional approach established a solid foundation for the PO Checker Tool.</div>
+        <div class="testi-author" style="border-top:none;padding-top:0;min-width:180px;text-align:right;">
+          <div class="testi-name">Gelsomino Centanni</div>
+          <div class="testi-role">Business Partner (Director) · Novartis</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">As a Product Owner, she led a competitor analysis identifying 30 sustainable actions to boost Go Carbon Free's user adoption. She collaborated with the CSR team on initiatives like the Green Content and organised successful user demos, earning positive feedback. She served as a true leader — delivering over 100 user stories and growing the user base from 35K to 54K. She proposed an automated reporting system with efficient APIs and front-end development. Overall, she has done an outstanding job.</div>
+        <div class="testi-author">
+          <div class="testi-name">Ranjan Satya</div>
+          <div class="testi-role">Senior Product Manager · Accenture</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">Mukta was a newcomer to Accenture when I started working on a zero-to-one product on Sustainability. When I asked if she would join me in building a startup, she agreed without even a slight hesitation. From that point, she faced tough challenges, and helped build a great product. She is smart, diligent and a pleasure to work with. I would have her on my team any day.</div>
+        <div class="testi-author">
+          <div class="testi-name">Dongay Nuvvula</div>
+          <div class="testi-role">Product Manager · Accenture</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">It is an immense pleasure to work with you — to train, facilitate, guide and motivate you. The dedication you bring to work, your getting-things-done attitude, smart business analysis and problem-solving skills are invaluable. A great team player, she spreads infectious energy within the team. She's surely going to be an asset to any team she's part of.</div>
+        <div class="testi-author">
+          <div class="testi-name">Aniruddha Ghosh</div>
+          <div class="testi-role">Senior Consultant · Deloitte</div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-quote">I worked with Mukta in consulting, quality assuring and standardising the MI&BI reporting capabilities of BP&M. She is very structured in her thoughts and approach, always ready to go that extra mile to bring quality onto the table. She always keeps a tab of her learning, maintains a knowledge base, and is ever enthusiastic to upskill and cross skill. She's surely going to be an asset to any team she's part of.</div>
+        <div class="testi-author">
+          <div class="testi-name">Abhijit Modak</div>
+          <div class="testi-role">Product Lead · Manomay Consultancy Services</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-name">Mukta Kesiraju</div>
+    <div class="footer-copy">Design with empathy. Prioritise with impact. Build with purpose.</div>
+  </div>
+</div>
+
+</body>
+</html>
